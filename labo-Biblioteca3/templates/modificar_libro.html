@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block titulo %}Modificar libro{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h3 text-center mb-4">Modificar libro</h1>
+
+                <div class="mb-3">
+                    <label for="editarId" class="form-label">ID del libro:</label>
+                    <input type="number" class="form-control" id="editarId" value="{{ id }}" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label for="editarTitulo" class="form-label">Título:</label>
+                    <input type="text" class="form-control" id="editarTitulo" placeholder="Ej. Cien años de soledad">
+                </div>
+
+                <div class="mb-3">
+                    <label for="editarAutor" class="form-label">Autor:</label>
+                    <input type="text" class="form-control" id="editarAutor" placeholder="Ej. Gabriel García Márquez">
+                </div>
+
+                <div class="mb-4">
+                    <label for="editarStock" class="form-label">Stock:</label>
+                    <input type="number" class="form-control" id="editarStock" min="0" placeholder="Ej. 5">
+                </div>
+
+                <button class="btn btn-primary w-100 mb-3" onclick="modificarLibro()">Guardar cambios</button>
+
+                <a href="{{ url_for('pagina_libros') }}" class="d-block text-center text-decoration-none">Volver al listado</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    cargarLibroEditar();
+</script>
+{% endblock %}

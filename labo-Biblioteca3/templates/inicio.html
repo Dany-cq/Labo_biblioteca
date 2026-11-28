@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block titulo %}Bienvenida{% endblock %}
+
+{% block contenido %}
+<section class="hero text-center p-5 mb-5 shadow">
+    <h1 class="display-5 fw-bold">Bienvenida a la Biblioteca</h1>
+    <p class="lead mb-4">
+        Aquí puedes ver los libros, agregar libros nuevos, buscarlos
+        y llevar el control de los préstamos.
+    </p>
+    <a href="{{ url_for('pagina_libros') }}" class="btn btn-light btn-lg">Ver los libros</a>
+</section>
+
+<div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card tarjeta-menu h-100 text-center border-0 shadow-sm">
+            <div class="card-body">
+                <div class="icono-menu"></div>
+                <h5 class="card-title mt-2">Libros</h5>
+                <p class="card-text text-muted">Mira la lista de todos los libros.</p>
+                <a href="{{ url_for('pagina_libros') }}" class="btn btn-primary">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card tarjeta-menu h-100 text-center border-0 shadow-sm">
+            <div class="card-body">
+                <div class="icono-menu"></div>
+                <h5 class="card-title mt-2">Registrar libro</h5>
+                <p class="card-text text-muted">Agrega un libro nuevo.</p>
+                <a href="{{ url_for('pagina_registrar') }}" class="btn btn-primary">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card tarjeta-menu h-100 text-center border-0 shadow-sm">
+            <div class="card-body">
+                <div class="icono-menu"></div>
+                <h5 class="card-title mt-2">Buscar libro</h5>
+                <p class="card-text text-muted">Encuentra un libro con su número.</p>
+                <a href="{{ url_for('pagina_buscar') }}" class="btn btn-primary">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card tarjeta-menu h-100 text-center border-0 shadow-sm">
+            <div class="card-body">
+                <div class="icono-menu"></div>
+                <h5 class="card-title mt-2">Préstamos</h5>
+                <p class="card-text text-muted">Presta y recibe libros de vuelta.</p>
+                <a href="{{ url_for('pagina_prestamos') }}" class="btn btn-primary">Entrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

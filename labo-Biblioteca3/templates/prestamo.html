@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block titulo %}Préstamos{% endblock %}
+
+{% block contenido %}
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <h1 class="h3 text-center">Gestión de préstamos</h1>
+        <p class="text-center text-muted mb-4">Registro y devolución de préstamos</p>
+
+        <section class="mb-5">
+            <h2 class="h5 border-bottom pb-2 mb-3">Nuevo préstamo</h2>
+            <form id="formPrestamo" class="bg-light border rounded p-3">
+                <div class="mb-3">
+                    <label for="libro" class="form-label">Libro disponible</label>
+                    <select id="libro" class="form-select" required>
+                        <option value="">Cargando libros...</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="estudiante" class="form-label">Nombre del estudiante</label>
+                    <input id="estudiante" type="text" class="form-control" maxlength="100" required
+                           placeholder="Ej. María Quispe">
+                </div>
+
+                <button id="btnRegistrar" type="submit" class="btn btn-primary">Registrar préstamo</button>
+            </form>
+        </section>
+
+        <section>
+            <h2 class="h5 border-bottom pb-2 mb-3">Préstamos pendientes</h2>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Libro</th>
+                            <th>Estudiante</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPrestamos"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById("formPrestamo").addEventListener("submit", function (e) {
+        e.preventDefault();
+        registrarPrestamo();
+    });
+    cargarLibros();
+    cargarPrestamos();
+</script>
+{% endblock %}

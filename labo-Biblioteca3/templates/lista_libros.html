@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block titulo %}Listado de libros{% endblock %}
+
+{% block contenido %}
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <h1 class="h3 text-center mb-4">Listado de Libros</h1>
+
+        <div class="text-center mb-4">
+            <button class="btn btn-primary" onclick="listarLibros()">Cargar lista de libros</button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Título</th>
+                        <th>Autor</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaLibros">
+    
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

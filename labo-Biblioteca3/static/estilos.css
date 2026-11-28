@@ -1,0 +1,38 @@
+/* Estilos propios (se suman a Bootstrap) */
+body {
+    background-color: #f8fafc;
+}
+
+.hero {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: #ffffff;
+    border-radius: 1rem;
+}
+
+.tarjeta-menu {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tarjeta-menu:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+}
+
+.icono-menu {
+    font-size: 2.5rem;
+}
+
+#resultadoBusqueda {
+    white-space: pre-line;
+    min-height: 3.5rem;
+}
+
+#resultadoBusqueda:empty::before {
+    content: "Los resultados aparecerán aquí...";
+    color: #6c757d;
+    font-style: italic;
+}
+
+footer {
+    font-size: 0.9rem;
+}
